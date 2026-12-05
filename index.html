@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abu Dhabi GP 2026 — Communitie Motorsports Predictions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Chakra Petch', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            f1red: '#E10600',
+            yasTeal: '#00D2BE',
+            f1dark: '#0B0B0F',
+            f1card: '#14141B',
+            f1border: '#262632'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090d;
+      background-image:
+        radial-gradient(circle at 50% -5%, rgba(225, 6, 0, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 90% 15%, rgba(0, 210, 190, 0.08) 0%, transparent 40%),
+        linear-gradient(45deg, #101016 25%, transparent 25%),
+        linear-gradient(-45deg, #101016 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #101016 75%),
+        linear-gradient(-45deg, transparent 75%, #101016 75%);
+      background-size: 100% 100%, 100% 100%, 18px 18px, 18px 18px, 18px 18px, 18px 18px;
+      background-position: 0 0, 0 0, 0 0, 0 9px, 9px -9px, -9px 0;
+    }
+
+    .chequered-stripe {
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.08) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.08) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.08) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.08) 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+    }
+
+    /* QR container styling for crisp mobile scanning */
+    #qr-code-box {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #qr-code-box img,
+    #qr-code-box canvas {
+      display: block;
+      width: 210px !important;
+      height: 210px !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #101015;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b2b38;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E10600;
+    }
+  </style>
+</head>
+<body class="text-zinc-100 min-h-screen antialiased selection:bg-f1red selection:text-white">
+
+  <!-- Top Broadcast Header -->
+  <header class="border-b border-zinc-800/90 bg-zinc-950/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Communitie Motorsports Logo & Race Tag -->
+      <div class="flex items-center gap-3.5">
+        <div class="flex items-center">
+          <img
+            src="Black and White Bold Garage Logo(1).png"
+            alt="Communitie Motorsports"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            class="h-11 sm:h-12 w-auto object-contain select-none drop-shadow-[0_2px_10px_rgba(225,6,0,0.3)]"
+          />
+          <div class="hidden flex items-baseline gap-1.5 select-none">
+            <span class="font-display italic font-bold text-base text-white">Communitie</span>
+            <span class="font-display italic font-extrabold text-xl bg-gradient-to-r from-f1red via-red-400 to-white bg-clip-text text-transparent">Motorsports</span>
+          </div>
+        </div>
+        <div class="h-7 w-px bg-zinc-800 hidden sm:block"></div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-f1red/20 border border-f1red/50 text-red-300 font-mono text-[10px] font-bold uppercase tracking-wider">
+              R24 • YAS MARINA
+            </span>
+            <span class="text-[11px] font-mono text-zinc-400 hidden md:inline">SEASON FINALE SWEEPS</span>
+          </div>
+          <h1 class="font-display font-bold text-base sm:text-lg uppercase tracking-wide text-white leading-tight mt-0.5">
+            Abu Dhabi GP Predictions
+          </h1>
+        </div>
+      </div>
+
+      <!-- Right: Mode Switcher + QR Code + Lock/Reset -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-xl bg-zinc-900 p-1 border border-zinc-800">
+          <button id="tab-predict" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-f1red text-white shadow transition cursor-pointer">
+            Predictions
+          </button>
+          <button id="tab-results" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition cursor-pointer">
+            Results
+          </button>
+          <button id="tab-host" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition cursor-pointer flex items-center gap-1.5">
+            <svg id="host-lock-icon" class="w-3.5 h-3.5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span>Host Options</span>
+          </button>
+        </div>
+
+        <button id="btn-open-qr" type="button"
+          class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-xs font-mono font-bold uppercase tracking-wider text-yasTeal hover:text-white transition cursor-pointer flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v-2h2v2zm0-4h2v-2h-2v2zM6 20h2v-2H6v2zm0-4h2v-2H6v2zm4-12h2v2h-2V4zm4 0h2v2h-2V4zm-4 4h2v2h-2V8zm4 4h2v2h-2v-2zM4 4h4v4H4V4zm0 12h4v4H4v-4zM16 4h4v4h-4V4z" />
+          </svg>
+          <span>QR Code</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Championship Context Ribbon -->
+    <div class="border-t border-zinc-800/70 bg-zinc-900/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-zinc-300">
+          <span><strong class="text-amber-400">WDC P3 BATTLE:</strong> Russell (282) • Hamilton (275) • Norris (274)</span>
+          <span class="hidden sm:inline text-zinc-600">|</span>
+          <span><strong class="text-yasTeal">WCC P3 DECIDER:</strong> Red Bull (456) vs McLaren (456)</span>
+        </div>
+        <div id="race-status-pill" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold uppercase text-[10px]">
+          PRE-RACE OPEN • 5 PTS MAX
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Inline Toast / Notification Banner -->
+  <div id="toast-banner" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-3">
+    <div id="toast-inner" class="rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-mono flex items-center justify-between gap-3 border">
+      <span id="toast-message"></span>
+      <button id="toast-close" type="button" class="text-zinc-400 hover:text-white cursor-pointer">✕</button>
+    </div>
+  </div>
+
+  <!-- Cloud Sync Status Strip -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-2 flex justify-end">
+    <div id="cloud-sync-pill" class="px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-[10px] font-mono text-zinc-400 flex items-center gap-1.5">
+      <span id="cloud-sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+      <span id="cloud-sync-label">CONNECTING LIVE SYNC...</span>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6">
+
+    <!-- ==================== VIEW 1: PREDICTIONS & LIVE SWEEPS ==================== -->
+    <section id="view-predictions" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left 7 Columns: Prediction Slip Form -->
+      <div class="lg:col-span-7 bg-zinc-900/95 border border-zinc-800 rounded-3xl p-4 sm:p-6 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-zinc-800 pb-4 mb-5">
+          <div>
+            <h2 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide text-white">
+              Submit Race Prediction Slip
+            </h2>
+            <p class="text-xs text-zinc-400 mt-0.5">
+              Enter your name, pick the Top 3 podium in exact order, and call WDC P3 &amp; WCC P3. Once locked in, slips cannot be edited.
+            </p>
+          </div>
+        </div>
+
+        <div id="predictions-closed-banner" class="hidden rounded-2xl bg-red-950/60 border border-red-700/70 p-4 mb-5 text-xs sm:text-sm font-mono text-red-200">
+          <div class="font-bold uppercase text-red-300">🔒 Predictions Closed by Host</div>
+          <p class="text-xs text-red-200/80 mt-1">
+            New prediction slips are no longer being accepted. You can still view locked slips and live consensus on the right.
+          </p>
+        </div>
+
+        <form id="prediction-form" class="space-y-6">
+          <!-- Participant Name Input -->
+          <div class="bg-zinc-950/90 border border-zinc-800 focus-within:border-f1red rounded-2xl p-3.5 transition">
+            <label for="input-player-name" class="block text-xs font-mono uppercase tracking-wider text-amber-400 font-bold mb-1.5">
+              Your Name / Callsign *
+            </label>
+            <input id="input-player-name" type="text" maxlength="28" required autocomplete="off"
+              placeholder="Enter your name (e.g., Rohan, Priya, Alex)..."
+              class="w-full bg-zinc-900 border border-zinc-700/90 focus:border-f1red focus:outline-none rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold text-white placeholder-zinc-500" />
+          </div>
+
+          <!-- QUESTION 1: TOP 3 PODIUM (P1, P2, P3) -->
+          <div class="space-y-3 bg-zinc-950/75 border border-zinc-800/90 rounded-2xl p-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-base sm:text-lg uppercase tracking-wide text-white flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-f1red text-white font-mono text-xs font-extrabold flex items-center justify-center">Q1</span>
+                Abu Dhabi GP Top 3 Podium
+              </h3>
+              <span class="text-[11px] font-mono text-zinc-400">1 pt per exact spot (3 pts)</span>
+            </div>
+            <p class="text-xs text-zinc-400">
+              Select three different drivers for 1st, 2nd, and 3rd place at Yas Marina.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <!-- P1 -->
+              <div class="bg-zinc-900/95 border border-amber-400/40 rounded-xl p-3">
+                <label for="select-p1" class="flex items-center justify-between text-xs font-mono font-extrabold text-amber-300 uppercase mb-1.5">
+                  <span>🥇 1st Place (P1)</span>
+                  <span class="text-[10px] text-amber-400/80">WINNER</span>
+                </label>
+                <select id="select-p1" required
+                  class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-400 focus:outline-none rounded-lg px-2.5 py-2 text-xs font-mono text-white">
+                  <option value="">Choose P1...</option>
+                </select>
+              </div>
+
+              <!-- P2 -->
+              <div class="bg-zinc-900/95 border border-zinc-600/50 rounded-xl p-3">
+                <label for="select-p2" class="flex items-center justify-between text-xs font-mono font-extrabold text-zinc-200 uppercase mb-1.5">
+                  <span>🥈 2nd Place (P2)</span>
+                  <span class="text-[10px] text-zinc-400">PODIUM</span>
+                </label>
+                <select id="select-p2" required
+                  class="w-full bg-zinc-950 border border-zinc-700 focus:border-zinc-300 focus:outline-none rounded-lg px-2.5 py-2 text-xs font-mono text-white">
+                  <option value="">Choose P2...</option>
+                </select>
+              </div>
+
+              <!-- P3 -->
+              <div class="bg-zinc-900/95 border border-amber-700/50 rounded-xl p-3">
+                <label for="select-p3" class="flex items-center justify-between text-xs font-mono font-extrabold text-amber-500 uppercase mb-1.5">
+                  <span>🥉 3rd Place (P3)</span>
+                  <span class="text-[10px] text-amber-500/80">PODIUM</span>
+                </label>
+                <select id="select-p3" required
+                  class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-500 focus:outline-none rounded-lg px-2.5 py-2 text-xs font-mono text-white">
+                  <option value="">Choose P3...</option>
+                </select>
+              </div>
+            </div>
+            <p id="podium-duplicate-warning" class="hidden text-xs font-mono text-rose-400">
+              ⚠ P1, P2, and P3 must be three different drivers.
+            </p>
+          </div>
+
+          <!-- QUESTION 2: FINAL WDC P3 (Strictly Russell, Hamilton, Norris) -->
+          <div class="space-y-3 bg-zinc-950/75 border border-zinc-800/90 rounded-2xl p-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-base sm:text-lg uppercase tracking-wide text-white flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-amber-400 text-zinc-950 font-mono text-xs font-extrabold flex items-center justify-center">Q2</span>
+                Who Will Secure P3 in the WDC?
+              </h3>
+              <span class="text-[11px] font-mono text-amber-300">2 pts</span>
+            </div>
+            <p class="text-xs text-zinc-400">
+              Only George Russell, Lewis Hamilton, and Lando Norris can clinch 3rd in the Drivers' Championship.
+            </p>
+
+            <div id="q2-wdc-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- QUESTION 3: FINAL WCC P3 (Strictly Red Bull vs McLaren) -->
+          <div class="space-y-3 bg-zinc-950/75 border border-zinc-800/90 rounded-2xl p-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-base sm:text-lg uppercase tracking-wide text-white flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-yasTeal text-zinc-950 font-mono text-xs font-extrabold flex items-center justify-center">Q3</span>
+                Who Will Secure P3 in the Constructors' Championship?
+              </h3>
+              <span class="text-[11px] font-mono text-yasTeal">4 pts</span>
+            </div>
+            <p class="text-xs text-zinc-400">
+              Tied on 456 points entering Abu Dhabi — Oracle Red Bull Racing or McLaren.
+            </p>
+
+            <div id="q3-wcc-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit"
+            class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-f1red to-red-600 hover:from-red-500 hover:to-red-500 text-white font-display font-bold text-base sm:text-lg uppercase tracking-wider shadow-xl shadow-f1red/25 transition cursor-pointer flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="submit-btn-text">Lock In Prediction Slip</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Right 5 Columns: Live Entries & Paddock Consensus -->
+      <div class="lg:col-span-5 space-y-6">
+        <!-- Consensus Card -->
+        <div class="bg-zinc-900/95 border border-zinc-800 rounded-3xl p-4 sm:p-5 shadow-xl">
+          <div class="flex items-center justify-between border-b border-zinc-800 pb-3 mb-4">
+            <h3 class="font-display font-bold text-base sm:text-lg uppercase tracking-wide text-white flex items-center gap-2">
+              <span class="w-1.5 h-5 bg-yasTeal rounded-full"></span>
+              Paddock Consensus
+            </h3>
+            <span id="entries-count-badge" class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 font-mono text-[11px] font-bold">
+              0 SLIPS
+            </span>
+          </div>
+          <div id="consensus-bars" class="space-y-3.5 text-xs font-mono">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Locked Predictions List -->
+        <div class="bg-zinc-900/95 border border-zinc-800 rounded-3xl p-4 sm:p-5 shadow-xl">
+          <div class="flex items-center justify-between border-b border-zinc-800 pb-3 mb-3">
+            <h3 class="font-display font-bold text-base sm:text-lg uppercase tracking-wide text-white flex items-center gap-2">
+              <span class="w-1.5 h-5 bg-f1red rounded-full"></span>
+              Locked Prediction Slips
+            </h3>
+            <span class="text-[11px] font-mono uppercase text-zinc-500">
+              Locked
+            </span>
+          </div>
+          <div id="entries-list" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: RESULTS & PODIUM (UNLOCKED) ==================== -->
+    <section id="view-results" class="hidden space-y-6">
+
+      <!-- Winner Spotlight Banner -->
+      <div id="results-winner-spotlight" class="rounded-3xl bg-gradient-to-r from-zinc-900 via-zinc-900 to-amber-950/40 border-2 border-amber-400/50 p-5 sm:p-6 shadow-2xl chequered-stripe">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded bg-amber-400 text-zinc-950 font-mono text-[10px] font-extrabold uppercase">
+                OFFICIAL RACE RESULTS &amp; PODIUM
+              </span>
+            </div>
+            <h2 id="results-winner-headline" class="font-display font-bold text-2xl sm:text-3xl uppercase text-white mt-2">
+              Awaiting Official Race Results
+            </h2>
+            <p id="results-winner-subtext" class="text-xs sm:text-sm font-mono text-zinc-300 mt-1">
+              Top 3 exact = 1 pt each • Top 3 elsewhere = 0.5 pt • WDC P3 = 2 pts • WCC P3 = 4 pts (9 pts max).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Podium Showcase for Top 3 Prediction Winners -->
+      <div class="bg-zinc-900/95 border border-zinc-800 rounded-3xl p-4 sm:p-6 shadow-xl">
+        <div class="flex items-center justify-between border-b border-zinc-800 pb-3 mb-5">
+          <h3 class="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-white">
+            Prediction Podium — Top 3 Winners
+          </h3>
+          <span class="text-[11px] font-mono text-zinc-400">SCORES ONLY • PICKS HIDDEN</span>
+        </div>
+        <div id="results-podium-stage" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Official Outcomes Summary Strip -->
+      <div class="bg-zinc-900/95 border border-zinc-800 rounded-3xl p-4 sm:p-5 shadow-xl">
+        <div class="flex items-center justify-between border-b border-zinc-800 pb-3 mb-3.5">
+          <h3 class="font-display font-bold text-base sm:text-lg uppercase tracking-wide text-white">
+            Verified Abu Dhabi GP &amp; Championship Outcomes
+          </h3>
+          <span class="text-[11px] font-mono text-zinc-400">READ-ONLY</span>
+        </div>
+        <div id="official-outcomes-summary" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs font-mono">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Full Standings Table (Scores Only; Individual Picks Shown Only in Host Options) -->
+      <div class="bg-zinc-900/95 border border-zinc-800 rounded-3xl p-4 sm:p-6 shadow-xl">
+        <div class="flex items-center justify-between border-b border-zinc-800 pb-3 mb-4">
+          <h3 class="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-white">
+            All Participant Standings
+          </h3>
+          <span id="public-ranked-count" class="text-xs font-mono text-zinc-400">0 Participants</span>
+        </div>
+        <div id="public-standings-list" class="space-y-2.5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PIN-LOCKED HOST OPTIONS ==================== -->
+    <section id="view-host" class="hidden space-y-6">
+
+      <!-- PIN Lock Gate (Shown until host unlocks with PIN) -->
+      <div id="results-lock-gate" class="max-w-lg mx-auto bg-zinc-900/95 border border-amber-500/40 rounded-3xl p-6 sm:p-8 shadow-2xl text-center space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400">
+          <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-mono text-[10px] font-bold uppercase tracking-wider">
+            RACE CONTROL LOCK
+          </span>
+          <h2 class="font-display font-bold text-2xl uppercase tracking-wide text-white mt-2">
+            Host Options Protected
+          </h2>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+            Enter the host PIN to manage prediction sign-ups, enter official Abu Dhabi GP results, or reset the board.
+          </p>
+        </div>
+
+        <form id="pin-unlock-form" class="space-y-3">
+          <input id="input-results-pin" type="password" inputmode="numeric" maxlength="8" required autocomplete="off"
+            placeholder="Enter Host PIN..."
+            class="w-full text-center tracking-[0.35em] bg-zinc-950 border border-zinc-700 focus:border-amber-400 focus:outline-none rounded-xl px-4 py-3 text-base font-mono font-bold text-white placeholder-zinc-600" />
+          <p id="pin-error-msg" class="hidden text-xs font-mono text-rose-400">
+            Incorrect PIN. Try again.
+          </p>
+          <button type="submit"
+            class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-display font-bold text-sm sm:text-base uppercase tracking-wider transition cursor-pointer">
+            Unlock Host Options
+          </button>
+        </form>
+      </div>
+
+      <!-- Unlocked Host Options Panel -->
+      <div id="results-unlocked-panel" class="hidden space-y-6">
+
+        <!-- Winner Spotlight Banner -->
+        <div id="winner-spotlight" class="rounded-3xl bg-gradient-to-r from-zinc-900 via-zinc-900 to-amber-950/40 border-2 border-amber-400/50 p-5 sm:p-6 shadow-2xl chequered-stripe">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-amber-400 text-zinc-950 font-mono text-[10px] font-extrabold uppercase">
+                  CHEQUERED FLAG STANDINGS
+                </span>
+                <button id="btn-lock-results" type="button"
+                  class="px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-mono text-[10px] uppercase cursor-pointer">
+                  🔒 Lock Panel
+                </button>
+              </div>
+              <h2 id="winner-headline" class="font-display font-bold text-2xl sm:text-3xl uppercase text-white mt-2">
+                Select Official Results Below to Reveal Winners
+              </h2>
+              <p id="winner-subtext" class="text-xs sm:text-sm font-mono text-zinc-300 mt-1">
+                Top 3 exact = 1 pt each • Top 3 elsewhere = 0.5 pt • WDC P3 = 2 pts • WCC P3 = 4 pts (9 pts max).
+              </p>
+            </div>
+            <button id="btn-copy-results" type="button"
+              class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-mono font-extrabold text-xs uppercase tracking-wider shadow-lg transition cursor-pointer flex items-center gap-2 self-start md:self-auto shrink-0">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+              </svg>
+              <span id="copy-btn-label">Copy Winners Summary</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Prediction Entries Gate & Host Board Reset -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-zinc-900/95 border border-zinc-800 rounded-3xl p-4 sm:p-5 shadow-xl flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-mono font-bold uppercase text-amber-300">Prediction Entries Gate</div>
+              <p id="prediction-gate-desc" class="text-xs text-zinc-400 mt-0.5">
+                Guests can currently submit new prediction slips.
+              </p>
+            </div>
+            <button id="btn-toggle-predictions" type="button"
+              class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-mono font-extrabold text-xs uppercase tracking-wider transition cursor-pointer">
+              Stop Accepting Predictions
+            </button>
+          </div>
+
+          <div class="bg-zinc-900/95 border border-zinc-800 rounded-3xl p-4 sm:p-5 shadow-xl flex flex-col justify-center">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-mono font-bold uppercase text-rose-400">Host Board Reset</div>
+                <p class="text-xs text-zinc-400 mt-0.5">
+                  Clear all prediction slips and official race results.
+                </p>
+              </div>
+              <button id="btn-reset-all-host" type="button"
+                class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-f1red text-zinc-200 hover:text-white font-mono font-bold text-xs uppercase tracking-wider transition cursor-pointer">
+                Reset Everything
+              </button>
+            </div>
+            <div id="reset-confirm-bar" class="hidden mt-3 p-3 rounded-xl bg-red-950/75 border border-red-700/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              <span class="text-red-100">Reset all prediction slips and official results? This cannot be undone.</span>
+              <div class="flex items-center gap-2">
+                <button id="btn-confirm-reset-all" type="button"
+                  class="px-3 py-1.5 rounded-lg bg-f1red hover:bg-red-600 text-white font-bold uppercase text-[11px] cursor-pointer">
+                  Yes, Reset All
+                </button>
+                <button id="btn-cancel-reset-all" type="button"
+                  class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 uppercase text-[11px] cursor-pointer">
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official Results Entry Form -->
+        <div class="bg-zinc-900/95 border border-zinc-800 rounded-3xl p-4 sm:p-6 shadow-xl">
+          <h3 class="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-white mb-4">
+            Official Abu Dhabi GP &amp; Championship Outcomes
+          </h3>
+
+          <form id="official-results-form" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Official Top 3 -->
+            <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4 space-y-2.5">
+              <div class="text-xs font-mono font-bold uppercase text-f1red">Official Top 3 Podium</div>
+              <div>
+                <label for="res-p1" class="block text-[11px] font-mono text-amber-300 mb-1">🥇 Official P1</label>
+                <select id="res-p1" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
+                  <option value="">-- Not Set --</option>
+                </select>
+              </div>
+              <div>
+                <label for="res-p2" class="block text-[11px] font-mono text-zinc-300 mb-1">🥈 Official P2</label>
+                <select id="res-p2" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
+                  <option value="">-- Not Set --</option>
+                </select>
+              </div>
+              <div>
+                <label for="res-p3" class="block text-[11px] font-mono text-amber-500 mb-1">🥉 Official P3</label>
+                <select id="res-p3" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
+                  <option value="">-- Not Set --</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Official WDC P3 -->
+            <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4 flex flex-col justify-between space-y-2.5">
+              <div>
+                <div class="text-xs font-mono font-bold uppercase text-amber-400">Official WDC P3 (2 pts)</div>
+                <p class="text-[11px] text-zinc-400 mt-1">Russell, Hamilton, or Norris.</p>
+                <label for="res-wdc-p3" class="block text-[11px] font-mono text-zinc-300 mt-3 mb-1">Final WDC 3rd Place</label>
+                <select id="res-wdc-p3" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs font-mono text-white">
+                  <option value="">-- Not Set --</option>
+                  <option value="russell">George Russell (Mercedes)</option>
+                  <option value="hamilton">Lewis Hamilton (Ferrari)</option>
+                  <option value="norris">Lando Norris (McLaren)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Official WCC P3 -->
+            <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="text-xs font-mono font-bold uppercase text-yasTeal">Official WCC P3 (4 pts)</div>
+                <p class="text-[11px] text-zinc-400 mt-1">Oracle Red Bull Racing or McLaren.</p>
+                <label for="res-wcc-p3" class="block text-[11px] font-mono text-zinc-300 mt-3 mb-1">Final WCC 3rd Place</label>
+                <select id="res-wcc-p3" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs font-mono text-white">
+                  <option value="">-- Not Set --</option>
+                  <option value="redbull">Oracle Red Bull Racing</option>
+                  <option value="mclaren">McLaren</option>
+                </select>
+              </div>
+
+              <div class="flex items-center gap-2 pt-2">
+                <button type="submit"
+                  class="flex-1 py-2.5 px-4 rounded-xl bg-f1red hover:bg-red-600 text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider transition cursor-pointer">
+                  Save &amp; Score Winners
+                </button>
+                <button id="btn-clear-results" type="button"
+                  class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-mono text-xs uppercase transition cursor-pointer">
+                  Clear
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Ranked Leaderboard & Pick Verification -->
+        <div class="bg-zinc-900/95 border border-zinc-800 rounded-3xl p-4 sm:p-6 shadow-xl">
+          <div class="flex items-center justify-between border-b border-zinc-800 pb-3 mb-4">
+            <h3 class="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-white">
+              Participant Standings &amp; Pick Verification
+            </h3>
+            <span id="ranked-count" class="text-xs font-mono text-zinc-400">0 Participants</span>
+          </div>
+          <div id="ranked-standings-list" class="space-y-2.5">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== QR CODE MODAL FOR MOBILE GUESTS ==================== -->
+  <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div>
+          <h3 class="font-display font-bold text-lg uppercase tracking-wide text-white">
+            Scan to Join on Phone
+          </h3>
+          <p class="text-xs text-zinc-400">Share this QR code with guests to open the prediction app.</p>
+        </div>
+        <button id="btn-close-qr" type="button" class="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center justify-center py-2">
+        <div id="qr-code-box"></div>
+        <p id="qr-active-url-label" class="mt-2.5 text-[11px] font-mono text-yasTeal break-all text-center max-w-full"></p>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="qr-custom-url" class="block text-[11px] font-mono uppercase text-zinc-400">
+          Hosted LAN / Public URL (optional override)
+        </label>
+        <div class="flex gap-2">
+          <input id="qr-custom-url" type="url" placeholder="https://your-link.example.com"
+            class="flex-1 bg-zinc-950 border border-zinc-700 focus:border-yasTeal focus:outline-none rounded-xl px-3 py-2 text-xs font-mono text-white" />
+          <button id="btn-update-qr" type="button"
+            class="px-3 py-2 rounded-xl bg-yasTeal hover:bg-teal-300 text-zinc-950 font-mono font-bold text-xs uppercase cursor-pointer">
+            Update
+          </button>
+        </div>
+        <p id="qr-local-tip" class="hidden text-[11px] font-mono text-amber-300 pt-1">
+          ⚠ You are currently on a local/preview URL. Paste your hosted public or local Wi-Fi URL above so phones can open it.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Project Configuration for Live Multi-Device Sync -->
+  <script>
+    window.__firebase_config = JSON.stringify({
+      apiKey: "AIzaSyAMW1DNibE7cKyp1rH03iCiKSvUiXe853k",
+      authDomain: "abudhabi-gp-2026-66270.firebaseapp.com",
+      projectId: "abudhabi-gp-2026-66270",
+      storageBucket: "abudhabi-gp-2026-66270.firebasestorage.app",
+      messagingSenderId: "744496601109",
+      appId: "1:744496601109:web:9b31a32a31fc40b7b1161c"
+    });
+  </script>
+
+  <script type="module">
+    /**
+     * Communitie Motorsports — Abu Dhabi GP 2026 Predictions & Paddock Sweeps
+     * Real-Time Multi-Device Cloud Sync + Local Fallback
+     */
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      getDocs,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    (() => {
+      const HOST_PIN = '5656';
+      const STORAGE_ENTRIES = 'cm_abudhabi_2026_entries_v3';
+      const STORAGE_RESULTS = 'cm_abudhabi_2026_results_v3';
+      const STORAGE_PREDICTIONS_OPEN = 'cm_abudhabi_2026_open_v3';
+      const appId = typeof __app_id !== 'undefined' ? __app_id : 'communitie-motorsports-abudhabi-2026';
+
+      // --- 2026 Yas Marina Starting Grid / Driver Roster ---
+      const DRIVERS = [
+        { id: 'hadjar', num: 6, code: 'HAD', name: 'Isack Hadjar', team: 'Red Bull Racing', color: '#3671C6' },
+        { id: 'verstappen', num: 1, code: 'VER', name: 'Max Verstappen', team: 'Red Bull Racing', color: '#3671C6' },
+        { id: 'norris', num: 4, code: 'NOR', name: 'Lando Norris', team: 'McLaren', color: '#FF8000' },
+        { id: 'piastri', num: 81, code: 'PIA', name: 'Oscar Piastri', team: 'McLaren', color: '#FF8000' },
+        { id: 'leclerc', num: 16, code: 'LEC', name: 'Charles Leclerc', team: 'Ferrari', color: '#E8002D' },
+        { id: 'hamilton', num: 44, code: 'HAM', name: 'Lewis Hamilton', team: 'Ferrari', color: '#E8002D' },
+        { id: 'russell', num: 63, code: 'RUS', name: 'George Russell', team: 'Mercedes', color: '#27F4D2' },
+        { id: 'antonelli', num: 12, code: 'ANT', name: 'Kimi Antonelli', team: 'Mercedes', color: '#27F4D2' },
+        { id: 'alonso', num: 14, code: 'ALO', name: 'Fernando Alonso', team: 'Aston Martin', color: '#229971' },
+        { id: 'stroll', num: 18, code: 'STR', name: 'Lance Stroll', team: 'Aston Martin', color: '#229971' },
+        { id: 'gasly', num: 10, code: 'GAS', name: 'Pierre Gasly', team: 'Alpine', color: '#0093CC' },
+        { id: 'colapinto', num: 43, code: 'COL', name: 'Franco Colapinto', team: 'Alpine', color: '#0093CC' },
+        { id: 'albon', num: 23, code: 'ALB', name: 'Alexander Albon', team: 'Williams', color: '#64C4FF' },
+        { id: 'sainz', num: 55, code: 'SAI', name: 'Carlos Sainz', team: 'Williams', color: '#64C4FF' },
+        { id: 'lawson', num: 30, code: 'LAW', name: 'Liam Lawson', team: 'Racing Bulls', color: '#6692FF' },
+        { id: 'lindblad', num: 40, code: 'LIN', name: 'Arvid Lindblad', team: 'Racing Bulls', color: '#6692FF' },
+        { id: 'bearman', num: 87, code: 'BEA', name: 'Oliver Bearman', team: 'Haas F1 Team', color: '#B6BABD' },
+        { id: 'ocon', num: 31, code: 'OCO', name: 'Esteban Ocon', team: 'Haas F1 Team', color: '#B6BABD' },
+        { id: 'hulkenberg', num: 27, code: 'HUL', name: 'Nico Hulkenberg', team: 'Audi F1 Team', color: '#F50537' },
+        { id: 'bortoleto', num: 5, code: 'BOR', name: 'Gabriel Bortoleto', team: 'Audi F1 Team', color: '#F50537' },
+        { id: 'bottas', num: 77, code: 'BOT', name: 'Valtteri Bottas', team: 'Cadillac F1', color: '#D4AF37' },
+        { id: 'perez', num: 11, code: 'PER', name: 'Sergio Perez', team: 'Cadillac F1', color: '#D4AF37' }
+      ];
+
+      // --- Question 2: Strictly Russell, Hamilton, Norris ---
+      const WDC_P3_OPTIONS = [
+        { id: 'russell', name: 'George Russell', team: 'Mercedes', pts: '2 PTS', color: '#27F4D2' },
+        { id: 'hamilton', name: 'Lewis Hamilton', team: 'Ferrari', pts: '2 PTS', color: '#E8002D' },
+        { id: 'norris', name: 'Lando Norris', team: 'McLaren', pts: '2 PTS', color: '#FF8000' }
+      ];
+
+      // --- Question 3: Strictly Oracle Red Bull Racing vs McLaren ---
+      const WCC_P3_OPTIONS = [
+        { id: 'redbull', name: 'Oracle Red Bull Racing', pts: '4 PTS', color: '#3671C6' },
+        { id: 'mclaren', name: 'McLaren', pts: '4 PTS', color: '#FF8000' }
+      ];
+
+      // --- Application State ---
+      let entries = [];
+      let officialResults = { p1: '', p2: '', p3: '', wdcP3: '', wccP3: '' };
+      let predictionsOpen = true;
+      let selectedQ2 = '';
+      let selectedQ3 = '';
+      let isResultsUnlocked = false;
+      let isCloudReady = false;
+      let db = null;
+      let auth = null;
+      let currentUser = null;
+
+      // --- DOM References ---
+      const cloudSyncDot = document.getElementById('cloud-sync-dot');
+      const cloudSyncLabel = document.getElementById('cloud-sync-label');
+      const tabPredict = document.getElementById('tab-predict');
+      const tabResults = document.getElementById('tab-results');
+      const tabHost = document.getElementById('tab-host');
+      const hostLockIcon = document.getElementById('host-lock-icon');
+      const raceStatusPill = document.getElementById('race-status-pill');
+
+      const toastBanner = document.getElementById('toast-banner');
+      const toastInner = document.getElementById('toast-inner');
+      const toastMessage = document.getElementById('toast-message');
+      const toastClose = document.getElementById('toast-close');
+
+      const viewPredictions = document.getElementById('view-predictions');
+      const viewResults = document.getElementById('view-results');
+      const viewHost = document.getElementById('view-host');
+
+      const predictionsClosedBanner = document.getElementById('predictions-closed-banner');
+      const predictionForm = document.getElementById('prediction-form');
+      const inputPlayerName = document.getElementById('input-player-name');
+      const selectP1 = document.getElementById('select-p1');
+      const selectP2 = document.getElementById('select-p2');
+      const selectP3 = document.getElementById('select-p3');
+      const podiumDuplicateWarning = document.getElementById('podium-duplicate-warning');
+      const q2WdcCards = document.getElementById('q2-wdc-cards');
+      const submitBtnText = document.getElementById('submit-btn-text');
+
+      const resultsWinnerHeadline = document.getElementById('results-winner-headline');
+      const resultsWinnerSubtext = document.getElementById('results-winner-subtext');
+      const resultsPodiumStage = document.getElementById('results-podium-stage');
+      const officialOutcomesSummary = document.getElementById('official-outcomes-summary');
+      const publicRankedCount = document.getElementById('public-ranked-count');
+      const publicStandingsList = document.getElementById('public-standings-list');
+      const q3WccCards = document.getElementById('q3-wcc-cards');
+
+      const entriesCountBadge = document.getElementById('entries-count-badge');
+      const consensusBars = document.getElementById('consensus-bars');
+      const entriesList = document.getElementById('entries-list');
+
+      const resultsLockGate = document.getElementById('results-lock-gate');
+      const pinUnlockForm = document.getElementById('pin-unlock-form');
+      const inputResultsPin = document.getElementById('input-results-pin');
+      const pinErrorMsg = document.getElementById('pin-error-msg');
+      const resultsUnlockedPanel = document.getElementById('results-unlocked-panel');
+      const btnLockResults = document.getElementById('btn-lock-results');
+      const btnTogglePredictions = document.getElementById('btn-toggle-predictions');
+      const predictionGateDesc = document.getElementById('prediction-gate-desc');
+      const btnResetAllHost = document.getElementById('btn-reset-all-host');
+      const resetConfirmBar = document.getElementById('reset-confirm-bar');
+      const btnConfirmResetAll = document.getElementById('btn-confirm-reset-all');
+      const btnCancelResetAll = document.getElementById('btn-cancel-reset-all');
+
+      const winnerHeadline = document.getElementById('winner-headline');
+      const winnerSubtext = document.getElementById('winner-subtext');
+      const btnCopyResults = document.getElementById('btn-copy-results');
+      const copyBtnLabel = document.getElementById('copy-btn-label');
+
+      const officialResultsForm = document.getElementById('official-results-form');
+      const resP1 = document.getElementById('res-p1');
+      const resP2 = document.getElementById('res-p2');
+      const resP3 = document.getElementById('res-p3');
+      const resWdcP3 = document.getElementById('res-wdc-p3');
+      const resWccP3 = document.getElementById('res-wcc-p3');
+      const btnClearResults = document.getElementById('btn-clear-results');
+      const rankedCount = document.getElementById('ranked-count');
+      const rankedStandingsList = document.getElementById('ranked-standings-list');
+
+      const btnOpenQr = document.getElementById('btn-open-qr');
+      const qrModal = document.getElementById('qr-modal');
+      const btnCloseQr = document.getElementById('btn-close-qr');
+      const qrCodeBox = document.getElementById('qr-code-box');
+      const qrActiveUrlLabel = document.getElementById('qr-active-url-label');
+      const qrCustomUrl = document.getElementById('qr-custom-url');
+      const btnUpdateQr = document.getElementById('btn-update-qr');
+      const qrLocalTip = document.getElementById('qr-local-tip');
+
+      // --- Utility Helpers ---
+      let toastTimeout = null;
+      function showToast(msg, type = 'info') {
+        if (!toastBanner) return;
+        toastMessage.textContent = msg;
+        toastBanner.classList.remove('hidden');
+        if (type === 'error') {
+          toastInner.className = 'rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-mono flex items-center justify-between gap-3 border bg-red-950/90 border-red-700/80 text-red-200';
+        } else if (type === 'success') {
+          toastInner.className = 'rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-mono flex items-center justify-between gap-3 border bg-emerald-950/90 border-emerald-700/80 text-emerald-200';
+        } else {
+          toastInner.className = 'rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-mono flex items-center justify-between gap-3 border bg-zinc-900/95 border-zinc-700 text-zinc-200';
+        }
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBanner.classList.add('hidden');
+        }, 4200);
+      }
+
+      if (toastClose) {
+        toastClose.addEventListener('click', () => toastBanner.classList.add('hidden'));
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[m]));
+      }
+
+      function getDriverById(id) {
+        return DRIVERS.find((d) => d.id === id) || null;
+      }
+
+      function getWdcOptionById(id) {
+        return WDC_P3_OPTIONS.find((o) => o.id === id) || null;
+      }
+
+      function getWccOptionById(id) {
+        return WCC_P3_OPTIONS.find((o) => o.id === id) || null;
+      }
+
+      function hasOfficialResultsSet() {
+        return Boolean(
+          officialResults.p1 ||
+          officialResults.p2 ||
+          officialResults.p3 ||
+          officialResults.wdcP3 ||
+          officialResults.wccP3
+        );
+      }
+
+      function getMaxPossiblePoints() {
+        // P1 (1 pt) + P2 (1 pt) + P3 (1 pt) + WDC P3 (2 pts) + WCC P3 (4 pts) = 9 pts total
+        let maxPts = 0;
+        if (officialResults.p1) maxPts += 1;
+        if (officialResults.p2) maxPts += 1;
+        if (officialResults.p3) maxPts += 1;
+        if (officialResults.wdcP3) maxPts += 2;
+        if (officialResults.wccP3) maxPts += 4;
+        return maxPts;
+      }
+
+      function formatPoints(pts) {
+        const rounded = Math.round(pts * 10) / 10;
+        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+      }
+
+      function resetPredictionForm() {
+        predictionForm.reset();
+        selectedQ2 = '';
+        selectedQ3 = '';
+        podiumDuplicateWarning.classList.add('hidden');
+        renderQ2Cards();
+        renderQ3Cards();
+      }
+
+      function setSyncStatus(mode, labelText) {
+        if (cloudSyncLabel && labelText) {
+          cloudSyncLabel.textContent = labelText;
+        }
+        if (!cloudSyncDot) return;
+        if (mode === 'live') {
+          cloudSyncDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+        } else if (mode === 'error') {
+          cloudSyncDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping';
+        } else {
+          cloudSyncDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+        }
+      }
+
+      function syncPredictionFormAvailability() {
+        const disabled = !predictionsOpen;
+        predictionsClosedBanner.classList.toggle('hidden', !disabled);
+        predictionForm.querySelectorAll('input, select, button').forEach((el) => {
+          el.disabled = disabled;
+        });
+        predictionForm.classList.toggle('opacity-50', disabled);
+        predictionForm.classList.toggle('pointer-events-none', disabled);
+
+        if (btnTogglePredictions && predictionGateDesc) {
+          if (predictionsOpen) {
+            btnTogglePredictions.textContent = 'Stop Accepting Predictions';
+            btnTogglePredictions.className = 'px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-mono font-extrabold text-xs uppercase tracking-wider transition cursor-pointer shrink-0';
+            predictionGateDesc.textContent = 'Guests can currently submit new prediction slips.';
+          } else {
+            btnTogglePredictions.textContent = 'Reopen Predictions';
+            btnTogglePredictions.className = 'px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-mono font-extrabold text-xs uppercase tracking-wider transition cursor-pointer shrink-0';
+            predictionGateDesc.textContent = 'Predictions are currently closed. Guests cannot submit new slips.';
+          }
+        }
+      }
+
+      function loadLocalFallback() {
+        try {
+          const eRaw = localStorage.getItem(STORAGE_ENTRIES);
+          if (eRaw) {
+            const parsed = JSON.parse(eRaw);
+            if (Array.isArray(parsed)) entries = parsed;
+          }
+          const rRaw = localStorage.getItem(STORAGE_RESULTS);
+          if (rRaw) {
+            const parsedRes = JSON.parse(rRaw);
+            if (parsedRes && typeof parsedRes === 'object') {
+              officialResults = { ...officialResults, ...parsedRes };
+            }
+          }
+          const oRaw = localStorage.getItem(STORAGE_PREDICTIONS_OPEN);
+          if (oRaw !== null) {
+            predictionsOpen = oRaw === 'true';
+          }
+        } catch (err) {
+          entries = [];
+        }
+      }
+
+      function saveLocalMirror() {
+        try {
+          localStorage.setItem(STORAGE_ENTRIES, JSON.stringify(entries));
+          localStorage.setItem(STORAGE_RESULTS, JSON.stringify(officialResults));
+          localStorage.setItem(STORAGE_PREDICTIONS_OPEN, String(predictionsOpen));
+        } catch (err) {}
+      }
+
+      function getPublicEntriesCollection() {
+        return collection(db, 'artifacts', appId, 'public', 'data', 'predictions');
+      }
+
+      function getPublicEntryDoc(id) {
+        return doc(db, 'artifacts', appId, 'public', 'data', 'predictions', id);
+      }
+
+      function getPublicResultsDoc() {
+        return doc(db, 'artifacts', appId, 'public', 'data', 'race_results', 'official');
+      }
+
+      function getPublicSettingsDoc() {
+        return doc(db, 'artifacts', appId, 'public', 'data', 'race_settings', 'config');
+      }
+
+      async function initCloudSync() {
+        try {
+          if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+            loadLocalFallback();
+            setSyncStatus('local', 'LOCAL DEVICE MODE (NO CLOUD CONFIG)');
+            renderAll();
+            return;
+          }
+
+          const firebaseConfig = typeof __firebase_config === 'string'
+            ? JSON.parse(__firebase_config)
+            : __firebase_config;
+
+          const app = initializeApp(firebaseConfig);
+          db = getFirestore(app);
+          auth = getAuth(app);
+
+          // Always sign in anonymously for the configured project so a foreign
+          // host's __initial_auth_token never triggers auth/custom-token-mismatch.
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+
+          if (!currentUser) {
+            throw new Error('Authentication failed');
+          }
+
+          isCloudReady = true;
+          setSyncStatus('live', 'LIVE MULTI-DEVICE SYNC ON');
+
+          // Real-time listener for all prediction slips across all devices
+          onSnapshot(
+            getPublicEntriesCollection(),
+            (snapshot) => {
+              const cloudList = [];
+              snapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                if (data && data.name) {
+                  cloudList.push({ id: docSnap.id, ...data });
+                }
+              });
+              cloudList.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+              entries = cloudList;
+              saveLocalMirror();
+              renderAll();
+            },
+            (err) => {
+              console.error('Prediction sync error:', err);
+              setSyncStatus('error', 'SYNC RECONNECTING...');
+            }
+          );
+
+          // Real-time listener for official race results
+          onSnapshot(
+            getPublicResultsDoc(),
+            (docSnap) => {
+              if (docSnap.exists()) {
+                const data = docSnap.data();
+                officialResults = {
+                  p1: data.p1 || '',
+                  p2: data.p2 || '',
+                  p3: data.p3 || '',
+                  wdcP3: data.wdcP3 || '',
+                  wccP3: data.wccP3 || ''
+                };
+              } else {
+                officialResults = { p1: '', p2: '', p3: '', wdcP3: '', wccP3: '' };
+              }
+              saveLocalMirror();
+              if (isResultsUnlocked) {
+                resP1.value = officialResults.p1 || '';
+                resP2.value = officialResults.p2 || '';
+                resP3.value = officialResults.p3 || '';
+                resWdcP3.value = officialResults.wdcP3 || '';
+                resWccP3.value = officialResults.wccP3 || '';
+              }
+              renderAll();
+            },
+            (err) => {
+              console.error('Results sync error:', err);
+            }
+          );
+
+          // Real-time listener for host prediction gate setting
+          onSnapshot(
+            getPublicSettingsDoc(),
+            (docSnap) => {
+              if (docSnap.exists()) {
+                const data = docSnap.data();
+                predictionsOpen = data.predictionsOpen !== false;
+              } else {
+                predictionsOpen = true;
+              }
+              saveLocalMirror();
+              renderAll();
+            },
+            (err) => {
+              console.error('Settings sync error:', err);
+            }
+          );
+        } catch (err) {
+          console.error('Cloud init fallback:', err);
+          isCloudReady = false;
+          loadLocalFallback();
+          setSyncStatus('local', 'LOCAL DEVICE MODE');
+          renderAll();
+        }
+      }
+
+      // --- Populate Driver Dropdowns & Q2/Q3 Cards ---
+      function populateDriverSelects() {
+        const selects = [selectP1, selectP2, selectP3, resP1, resP2, resP3];
+        selects.forEach((sel, idx) => {
+          const isRes = idx >= 3;
+          sel.innerHTML = `<option value="">${isRes ? '-- Not Set --' : 'Choose Driver...'}</option>`;
+          DRIVERS.forEach((d) => {
+            const opt = document.createElement('option');
+            opt.value = d.id;
+            opt.textContent = `#${d.num} ${d.name} (${d.team})`;
+            sel.appendChild(opt);
+          });
+        });
+      }
+
+      function renderQ2Cards() {
+        q2WdcCards.innerHTML = WDC_P3_OPTIONS.map((opt) => {
+          const active = selectedQ2 === opt.id;
+          return `
+            <button type="button" data-q2="${opt.id}"
+              class="q2-card text-left p-3 rounded-xl border transition cursor-pointer ${
+                active
+                  ? 'bg-amber-400/15 border-amber-400 shadow-lg shadow-amber-500/10'
+                  : 'bg-zinc-900 border-zinc-800 hover:border-zinc-600'
+              }">
+              <div class="flex items-center justify-between">
+                <span class="w-2.5 h-2.5 rounded-full" style="background:${opt.color}"></span>
+                <span class="font-mono text-[10px] text-zinc-400">${opt.pts}</span>
+              </div>
+              <div class="font-display font-bold text-sm text-white mt-1.5">${opt.name}</div>
+              <div class="font-mono text-[11px] text-zinc-400">${opt.team}</div>
+            </button>
+          `;
+        }).join('');
+
+        q2WdcCards.querySelectorAll('.q2-card').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedQ2 = btn.getAttribute('data-q2');
+            renderQ2Cards();
+          });
+        });
+      }
+
+      function renderQ3Cards() {
+        q3WccCards.innerHTML = WCC_P3_OPTIONS.map((opt) => {
+          const active = selectedQ3 === opt.id;
+          return `
+            <button type="button" data-q3="${opt.id}"
+              class="q3-card text-left p-3.5 rounded-xl border transition cursor-pointer ${
+                active
+                  ? 'bg-yasTeal/15 border-yasTeal shadow-lg shadow-teal-500/10'
+                  : 'bg-zinc-900 border-zinc-800 hover:border-zinc-600'
+              }">
+              <div class="flex items-center justify-between">
+                <span class="w-3 h-3 rounded-full" style="background:${opt.color}"></span>
+                <span class="font-mono text-[10px] text-yasTeal font-bold">${opt.pts}</span>
+              </div>
+              <div class="font-display font-bold text-sm sm:text-base text-white mt-1.5">${opt.name}</div>
+            </button>
+          `;
+        }).join('');
+
+        q3WccCards.querySelectorAll('.q3-card').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedQ3 = btn.getAttribute('data-q3');
+            renderQ3Cards();
+          });
+        });
+      }
+
+      function validatePodiumDistinct() {
+        const a = selectP1.value;
+        const b = selectP2.value;
+        const c = selectP3.value;
+        const chosen = [a, b, c].filter(Boolean);
+        const uniqueCount = new Set(chosen).size;
+        const hasDup = chosen.length !== uniqueCount;
+        podiumDuplicateWarning.classList.toggle('hidden', !hasDup);
+        return !hasDup;
+      }
+
+      [selectP1, selectP2, selectP3].forEach((sel) => {
+        sel.addEventListener('change', validatePodiumDistinct);
+      });
+
+      // --- View Switching & Lock State ---
+      function switchTab(tabName) {
+        viewPredictions.classList.add('hidden');
+        viewResults.classList.add('hidden');
+        viewHost.classList.add('hidden');
+
+        const inactiveTabClass = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition cursor-pointer';
+        tabPredict.className = inactiveTabClass;
+        tabResults.className = inactiveTabClass;
+        tabHost.className = `${inactiveTabClass} flex items-center gap-1.5`;
+
+        if (tabName === 'results') {
+          viewResults.classList.remove('hidden');
+          tabResults.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-f1red text-white shadow transition cursor-pointer';
+          renderPublicResultsView();
+        } else if (tabName === 'host') {
+          viewHost.classList.remove('hidden');
+          tabHost.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-amber-400 text-zinc-950 shadow transition cursor-pointer flex items-center gap-1.5';
+          syncResultsGateUI();
+          renderResultsBoard();
+        } else {
+          viewPredictions.classList.remove('hidden');
+          tabPredict.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-f1red text-white shadow transition cursor-pointer';
+        }
+      }
+
+      function syncResultsGateUI() {
+        if (isResultsUnlocked) {
+          resultsLockGate.classList.add('hidden');
+          resultsUnlockedPanel.classList.remove('hidden');
+          hostLockIcon.classList.remove('text-amber-400');
+          hostLockIcon.classList.add('text-emerald-400');
+          resP1.value = officialResults.p1 || '';
+          resP2.value = officialResults.p2 || '';
+          resP3.value = officialResults.p3 || '';
+          resWdcP3.value = officialResults.wdcP3 || '';
+          resWccP3.value = officialResults.wccP3 || '';
+        } else {
+          resultsLockGate.classList.remove('hidden');
+          resultsUnlockedPanel.classList.add('hidden');
+          hostLockIcon.classList.add('text-amber-400');
+          hostLockIcon.classList.remove('text-emerald-400');
+          inputResultsPin.value = '';
+          pinErrorMsg.classList.add('hidden');
+        }
+      }
+
+      tabPredict.addEventListener('click', () => switchTab('predict'));
+      tabResults.addEventListener('click', () => switchTab('results'));
+      tabHost.addEventListener('click', () => switchTab('host'));
+
+      pinUnlockForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (inputResultsPin.value.trim() === HOST_PIN) {
+          isResultsUnlocked = true;
+          pinErrorMsg.classList.add('hidden');
+          syncResultsGateUI();
+          renderResultsBoard();
+          showToast('Official results panel unlocked.', 'success');
+        } else {
+          pinErrorMsg.classList.remove('hidden');
+          inputResultsPin.select();
+        }
+      });
+
+      btnLockResults.addEventListener('click', () => {
+        resetConfirmBar.classList.add('hidden');
+        isResultsUnlocked = false;
+        syncResultsGateUI();
+      });
+
+      btnTogglePredictions.addEventListener('click', async () => {
+        predictionsOpen = !predictionsOpen;
+        if (isCloudReady && db && currentUser) {
+          try {
+            await setDoc(getPublicSettingsDoc(), { predictionsOpen }, { merge: true });
+          } catch (err) {
+            console.error('Toggle predictions error:', err);
+          }
+        }
+        saveLocalMirror();
+        renderAll();
+        showToast(
+          predictionsOpen ? 'Predictions reopened for guests.' : 'Stopped accepting new predictions.',
+          predictionsOpen ? 'success' : 'info'
+        );
+      });
+
+      btnResetAllHost.addEventListener('click', () => {
+        resetConfirmBar.classList.remove('hidden');
+      });
+
+      btnCancelResetAll.addEventListener('click', () => {
+        resetConfirmBar.classList.add('hidden');
+      });
+
+      btnConfirmResetAll.addEventListener('click', async () => {
+        resetConfirmBar.classList.add('hidden');
+        try {
+          if (isCloudReady && db && currentUser) {
+            const snap = await getDocs(getPublicEntriesCollection());
+            const deletions = [];
+            snap.forEach((docSnap) => {
+              deletions.push(deleteDoc(getPublicEntryDoc(docSnap.id)));
+            });
+            deletions.push(deleteDoc(getPublicResultsDoc()));
+            await Promise.all(deletions);
+          }
+        } catch (err) {
+          console.error('Cloud reset error:', err);
+        }
+
+        entries = [];
+        officialResults = { p1: '', p2: '', p3: '', wdcP3: '', wccP3: '' };
+        predictionsOpen = true;
+        if (isCloudReady && db && currentUser) {
+          try {
+            await setDoc(getPublicSettingsDoc(), { predictionsOpen: true }, { merge: true });
+          } catch (err) {}
+        }
+        resetPredictionForm();
+        officialResultsForm.reset();
+        saveLocalMirror();
+        renderAll();
+        showToast('All prediction slips and official results have been reset across all devices.', 'info');
+      });
+
+      // --- Prediction Form Submission ---
+      predictionForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!predictionsOpen) {
+          showToast('Predictions are currently closed by the host.', 'error');
+          return;
+        }
+        const name = inputPlayerName.value.trim();
+        const p1 = selectP1.value;
+        const p2 = selectP2.value;
+        const p3 = selectP3.value;
+
+        if (!name) {
+          showToast('Please enter your name before locking in your slip.', 'error');
+          inputPlayerName.focus();
+          return;
+        }
+        if (!p1 || !p2 || !p3) {
+          showToast('Please select drivers for P1, P2, and P3.', 'error');
+          return;
+        }
+        if (!validatePodiumDistinct()) {
+          showToast('P1, P2, and P3 must each be a different driver.', 'error');
+          return;
+        }
+        if (!selectedQ2) {
+          showToast('Please select who will secure P3 in the WDC (Russell, Hamilton, or Norris).', 'error');
+          return;
+        }
+        if (!selectedQ3) {
+          showToast('Please select who will secure P3 in the WCC (Red Bull or McLaren).', 'error');
+          return;
+        }
+
+        const slipId = 'slip_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        const newSlip = {
+          id: slipId,
+          name,
+          p1,
+          p2,
+          p3,
+          wdcP3: selectedQ2,
+          wccP3: selectedQ3,
+          createdAt: Date.now()
+        };
+
+        if (isCloudReady && db && currentUser) {
+          try {
+            await setDoc(getPublicEntryDoc(slipId), newSlip);
+            showToast(`Prediction synced live for ${name}!`, 'success');
+          } catch (err) {
+            console.error('Save slip error:', err);
+            entries.push(newSlip);
+            saveLocalMirror();
+            renderAll();
+            showToast(`Saved locally for ${name}.`, 'info');
+          }
+        } else {
+          entries.push(newSlip);
+          saveLocalMirror();
+          renderAll();
+          showToast(`Prediction locked in for ${name}!`, 'success');
+        }
+
+        resetPredictionForm();
+      });
+
+      async function deleteEntry(id) {
+        if (isCloudReady && db && currentUser) {
+          try {
+            await deleteDoc(getPublicEntryDoc(id));
+            showToast('Prediction slip removed across all devices.', 'info');
+            return;
+          } catch (err) {
+            console.error('Delete slip error:', err);
+          }
+        }
+        entries = entries.filter((item) => item.id !== id);
+        saveLocalMirror();
+        renderAll();
+        showToast('Prediction slip removed.', 'info');
+      }
+
+      // --- Scoring & Consensus Rendering ---
+      function scoreSlip(slip) {
+        const officialTop3 = [officialResults.p1, officialResults.p2, officialResults.p3].filter(Boolean);
+
+        const scorePodiumSlot = (pickedDriverId, officialSlotDriverId) => {
+          if (!officialSlotDriverId) return { pts: 0, status: 'pending' };
+          if (!pickedDriverId) return { pts: 0, status: 'miss' };
+          if (pickedDriverId === officialSlotDriverId) {
+            return { pts: 1, status: 'exact' };
+          }
+          if (officialTop3.includes(pickedDriverId)) {
+            return { pts: 0.5, status: 'partial' };
+          }
+          return { pts: 0, status: 'miss' };
+        };
+
+        const p1Eval = scorePodiumSlot(slip.p1, officialResults.p1);
+        const p2Eval = scorePodiumSlot(slip.p2, officialResults.p2);
+        const p3Eval = scorePodiumSlot(slip.p3, officialResults.p3);
+
+        const wdcPts = officialResults.wdcP3 && slip.wdcP3 === officialResults.wdcP3 ? 2 : 0;
+        const wccPts = officialResults.wccP3 && slip.wccP3 === officialResults.wccP3 ? 4 : 0;
+
+        const hits = {
+          p1: !officialResults.p1 ? null : p1Eval.status,
+          p2: !officialResults.p2 ? null : p2Eval.status,
+          p3: !officialResults.p3 ? null : p3Eval.status,
+          wdcP3: !officialResults.wdcP3 ? null : wdcPts > 0,
+          wccP3: !officialResults.wccP3 ? null : wccPts > 0
+        };
+
+        const rawTotal = p1Eval.pts + p2Eval.pts + p3Eval.pts + wdcPts + wccPts;
+        const points = Math.round(rawTotal * 10) / 10;
+
+        return {
+          points,
+          hits,
+          breakdown: {
+            p1Pts: p1Eval.pts,
+            p2Pts: p2Eval.pts,
+            p3Pts: p3Eval.pts,
+            wdcPts,
+            wccPts
+          }
+        };
+      }
+
+      function renderConsensus() {
+        const total = entries.length;
+        entriesCountBadge.textContent = `${total} SLIP${total === 1 ? '' : 'S'}`;
+
+        if (total === 0) {
+          consensusBars.innerHTML = `
+            <div class="py-6 text-center text-xs font-mono text-zinc-500 border border-dashed border-zinc-800 rounded-2xl">
+              Lock in prediction slips to see group consensus.
+            </div>
+          `;
+          return;
+        }
+
+        const countTopPick = (key, id) => entries.filter((e) => e[key] === id).length;
+
+        const topP1 = DRIVERS
+          .map((d) => ({ label: d.name, count: countTopPick('p1', d.id), color: d.color }))
+          .filter((x) => x.count > 0)
+          .sort((a, b) => b.count - a.count)[0];
+
+        const topWdc = WDC_P3_OPTIONS
+          .map((o) => ({ label: o.name, count: countTopPick('wdcP3', o.id), color: o.color }))
+          .sort((a, b) => b.count - a.count);
+
+        const topWcc = WCC_P3_OPTIONS
+          .map((o) => ({ label: o.name, count: countTopPick('wccP3', o.id), color: o.color }))
+          .sort((a, b) => b.count - a.count);
+
+        const barRow = (title, items) => `
+          <div class="space-y-1.5">
+            <div class="text-[11px] uppercase tracking-wider text-zinc-400">${title}</div>
+            ${items.map((it) => {
+              const pct = Math.round((it.count / total) * 100);
+              return `
+                <div>
+                  <div class="flex justify-between text-[11px] mb-0.5">
+                    <span class="text-white font-semibold truncate">${escapeHtml(it.label)}</span>
+                    <span class="text-zinc-400">${it.count}/${total} (${pct}%)</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-zinc-950 overflow-hidden border border-zinc-800/80">
+                    <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${it.color}"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        consensusBars.innerHTML = `
+          ${topP1 ? barRow('Top Race Winner (P1) Pick', [topP1]) : ''}
+          ${barRow('WDC P3 Picks', topWdc)}
+          ${barRow('WCC P3 Picks', topWcc)}
+        `;
+      }
+
+      function renderEntriesList() {
+        if (entries.length === 0) {
+          entriesList.innerHTML = `
+            <div class="py-8 text-center text-xs font-mono text-zinc-500 border border-dashed border-zinc-800 rounded-2xl">
+              No predictions submitted yet.<br/>Be the first to lock in your Abu Dhabi GP picks!
+            </div>
+          `;
+          return;
+        }
+
+        const hasOfficial = hasOfficialResultsSet();
+
+        entriesList.innerHTML = entries.map((slip) => {
+          const d1 = getDriverById(slip.p1);
+          const d2 = getDriverById(slip.p2);
+          const d3 = getDriverById(slip.p3);
+          const wdc = getWdcOptionById(slip.wdcP3);
+          const wcc = getWccOptionById(slip.wccP3);
+          const { points } = scoreSlip(slip);
+
+          return `
+            <div class="bg-zinc-950/90 border border-zinc-800/90 rounded-2xl p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-display font-bold text-sm uppercase text-white truncate">
+                  ${escapeHtml(slip.name)}
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono text-[10px] uppercase">
+                    LOCKED
+                  </span>
+                  ${hasOfficial ? `
+                    <span class="px-2 py-0.5 rounded-md bg-amber-400/15 border border-amber-400/40 text-amber-300 font-mono text-[11px] font-extrabold">
+                      ${points} PTS
+                    </span>
+                  ` : ''}
+                </div>
+              </div>
+              <div class="text-[11px] font-mono text-zinc-300 space-y-0.5">
+                <div>🥇 P1: <strong class="text-white">${d1 ? d1.name : '-'}</strong> • 🥈 P2: <strong class="text-white">${d2 ? d2.name : '-'}</strong> • 🥉 P3: <strong class="text-white">${d3 ? d3.name : '-'}</strong></div>
+                <div>🏆 WDC P3: <span class="text-amber-300">${wdc ? wdc.name : '-'}</span> • 🔧 WCC P3: <span class="text-yasTeal">${wcc ? wcc.name : '-'}</span></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderPublicResultsView() {
+        const hasOfficial = hasOfficialResultsSet();
+        const maxPts = getMaxPossiblePoints();
+        publicRankedCount.textContent = `${entries.length} Participant${entries.length === 1 ? '' : 's'}`;
+
+        const dRes1 = getDriverById(officialResults.p1);
+        const dRes2 = getDriverById(officialResults.p2);
+        const dRes3 = getDriverById(officialResults.p3);
+        const wdcRes = getWdcOptionById(officialResults.wdcP3);
+        const wccRes = getWccOptionById(officialResults.wccP3);
+
+        const outcomeCards = [
+          { label: '🥇 Official P1 (1 pt)', val: dRes1 ? dRes1.name : 'Pending', accent: 'text-amber-300' },
+          { label: '🥈 Official P2 (1 pt)', val: dRes2 ? dRes2.name : 'Pending', accent: 'text-zinc-200' },
+          { label: '🥉 Official P3 (1 pt)', val: dRes3 ? dRes3.name : 'Pending', accent: 'text-amber-500' },
+          { label: '🏆 WDC P3 (2 pts)', val: wdcRes ? wdcRes.name : 'Pending', accent: 'text-amber-300' },
+          { label: '🔧 WCC P3 (4 pts)', val: wccRes ? wccRes.name : 'Pending', accent: 'text-yasTeal' }
+        ];
+
+        officialOutcomesSummary.innerHTML = outcomeCards.map((c) => `
+          <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-3">
+            <div class="text-[10px] text-zinc-400 uppercase">${c.label}</div>
+            <div class="font-bold text-xs ${c.accent} mt-1 truncate">${escapeHtml(c.val)}</div>
+          </div>
+        `).join('');
+
+        if (entries.length === 0) {
+          resultsWinnerHeadline.textContent = 'No Prediction Slips Yet';
+          resultsWinnerSubtext.textContent = 'Submit slips in Predictions to appear on the results leaderboard.';
+          resultsPodiumStage.innerHTML = `
+            <div class="md:col-span-3 py-8 text-center text-xs font-mono text-zinc-500 border border-dashed border-zinc-800 rounded-2xl">
+              Podium positions will appear once prediction slips are submitted and results are settled.
+            </div>
+          `;
+          publicStandingsList.innerHTML = `
+            <div class="py-8 text-center text-xs font-mono text-zinc-500 border border-dashed border-zinc-800 rounded-2xl">
+              No prediction slips submitted yet.
+            </div>
+          `;
+          return;
+        }
+
+        const scored = entries
+          .map((slip) => ({ slip, ...scoreSlip(slip) }))
+          .sort((a, b) => b.points - a.points || a.slip.createdAt - b.slip.createdAt);
+
+        if (!hasOfficial) {
+          resultsWinnerHeadline.textContent = 'Awaiting Official Race Results';
+          resultsWinnerSubtext.textContent = 'Once official outcomes are entered in Host Options, top 3 podium winners and scores appear here.';
+        } else {
+          const topScore = scored[0].points;
+          const winners = scored.filter((x) => x.points === topScore);
+          const namesStr = winners.map((w) => w.slip.name).join(' & ');
+          resultsWinnerHeadline.textContent = winners.length > 1
+            ? `🏆 Joint Winners: ${namesStr}`
+            : `🏆 Winner: ${namesStr}`;
+          resultsWinnerSubtext.textContent = `Top Score: ${formatPoints(topScore)} / ${formatPoints(maxPts)} pts.`;
+        }
+
+        // Render Podium-Style Top 3 Visual (P2 left, P1 center tall, P3 right; no individual answers revealed)
+        const podiumSlots = [
+          { rankIndex: 1, placeLabel: 'P2', medal: '🥈', heightClass: 'md:h-52', borderClass: 'border-zinc-400/60', badgeClass: 'bg-zinc-300 text-zinc-950' },
+          { rankIndex: 0, placeLabel: 'P1', medal: '🥇', heightClass: 'md:h-64', borderClass: 'border-amber-400 shadow-xl shadow-amber-500/15', badgeClass: 'bg-amber-400 text-zinc-950' },
+          { rankIndex: 2, placeLabel: 'P3', medal: '🥉', heightClass: 'md:h-44', borderClass: 'border-amber-700/70', badgeClass: 'bg-amber-700 text-amber-100' }
+        ];
+
+        resultsPodiumStage.innerHTML = podiumSlots.map((slot) => {
+          const item = scored[slot.rankIndex];
+          if (!item) {
+            return `
+              <div class="${slot.heightClass} rounded-2xl bg-zinc-950/60 border border-dashed border-zinc-800 p-4 flex flex-col items-center justify-center text-center">
+                <span class="px-2.5 py-0.5 rounded font-mono text-xs font-extrabold ${slot.badgeClass}">${slot.placeLabel}</span>
+                <div class="font-display font-bold text-sm uppercase text-zinc-600 mt-2">Open Podium Spot</div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="${slot.heightClass} rounded-2xl bg-gradient-to-b from-zinc-950 to-zinc-900 border-2 ${slot.borderClass} p-4 flex flex-col items-center justify-between text-center">
+              <div class="flex items-center gap-1.5">
+                <span class="text-lg">${slot.medal}</span>
+                <span class="px-2.5 py-0.5 rounded font-mono text-xs font-extrabold ${slot.badgeClass}">${slot.placeLabel}</span>
+              </div>
+              <div>
+                <div class="font-display font-bold text-lg sm:text-xl uppercase text-white truncate max-w-[220px]">
+                  ${escapeHtml(item.slip.name)}
+                </div>
+                <div class="text-[11px] font-mono text-zinc-400 mt-0.5">
+                  ${hasOfficial ? 'Verified Score' : 'Current Tally'}
+                </div>
+              </div>
+              <div class="font-mono font-extrabold text-xl sm:text-2xl text-amber-300">
+                ${formatPoints(item.points)} <span class="text-xs text-zinc-400 font-normal">/ ${hasOfficial ? formatPoints(maxPts) : 9} pts</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const topScore = scored[0].points;
+
+        // Public Standings Table: Shows rank, name, and total points only (answers remain host-only)
+        publicStandingsList.innerHTML = scored.map((item, idx) => {
+          const { slip, points } = item;
+          const isWinner = hasOfficial && points === topScore && points > 0;
+
+          return `
+            <div class="rounded-2xl px-4 py-3 border ${
+              isWinner
+                ? 'bg-amber-500/10 border-amber-400'
+                : 'bg-zinc-950/90 border-zinc-800'
+            } flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="px-2 py-0.5 rounded font-mono text-xs font-extrabold ${
+                  idx === 0 && hasOfficial ? 'bg-amber-400 text-zinc-950' : 'bg-zinc-800 text-zinc-300'
+                }">#${idx + 1}</span>
+                <span class="font-display font-bold text-base uppercase text-white truncate">${escapeHtml(slip.name)}</span>
+                ${isWinner ? '<span class="px-2 py-0.5 rounded-full bg-amber-400 text-zinc-950 font-mono text-[10px] font-extrabold uppercase shrink-0">WINNER</span>' : ''}
+              </div>
+              <div class="font-mono font-extrabold text-lg sm:text-xl ${isWinner ? 'text-amber-300' : 'text-white'} shrink-0">
+                ${formatPoints(points)} <span class="text-xs text-zinc-400 font-normal">/ ${hasOfficial ? formatPoints(maxPts) : 9} pts</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderResultsBoard() {
+        const hasOfficial = hasOfficialResultsSet();
+        const maxPts = getMaxPossiblePoints();
+        rankedCount.textContent = `${entries.length} Participant${entries.length === 1 ? '' : 's'}`;
+
+        if (entries.length === 0) {
+          winnerHeadline.textContent = 'No Prediction Slips Yet';
+          winnerSubtext.textContent = 'Switch to Predictions to add participants before scoring the race.';
+          rankedStandingsList.innerHTML = `
+            <div class="py-8 text-center text-xs font-mono text-zinc-500 border border-dashed border-zinc-800 rounded-2xl">
+              No slips to rank yet.
+            </div>
+          `;
+          return;
+        }
+
+        const scored = entries
+          .map((slip) => ({ slip, ...scoreSlip(slip) }))
+          .sort((a, b) => b.points - a.points || a.slip.createdAt - b.slip.createdAt);
+
+        if (!hasOfficial) {
+          winnerHeadline.textContent = 'Awaiting Official Race Results';
+          winnerSubtext.textContent = 'Enter the official P1–P3 (1 pt exact / 0.5 pt Top 3), WDC P3 (2 pts), and WCC P3 (4 pts) outcomes above.';
+        } else {
+          const topScore = scored[0].points;
+          const winners = scored.filter((x) => x.points === topScore);
+          const namesStr = winners.map((w) => w.slip.name).join(' & ');
+          winnerHeadline.textContent = winners.length > 1
+            ? `🏆 Joint Winners: ${namesStr}`
+            : `🏆 Winner: ${namesStr}`;
+          winnerSubtext.textContent = `Top Score: ${formatPoints(topScore)} / ${formatPoints(maxPts)} pts across settled categories.`;
+        }
+
+        const topScore = scored[0].points;
+
+        // Host-Only Detailed Breakdown with Each User's Picks & Points Earned
+        rankedStandingsList.innerHTML = scored.map((item, idx) => {
+          const { slip, points, hits, breakdown } = item;
+          const isWinner = hasOfficial && points === topScore && points > 0;
+          const d1 = getDriverById(slip.p1);
+          const d2 = getDriverById(slip.p2);
+          const d3 = getDriverById(slip.p3);
+          const wdc = getWdcOptionById(slip.wdcP3);
+          const wcc = getWccOptionById(slip.wccP3);
+
+          const podiumMark = (state, ptsEarned) => {
+            if (state === 'exact') return `<span class="text-emerald-400 font-bold">✓ +${formatPoints(ptsEarned)}</span>`;
+            if (state === 'partial') return `<span class="text-amber-300 font-bold">½ +${formatPoints(ptsEarned)}</span>`;
+            if (state === 'miss') return '<span class="text-rose-400 font-bold">✗ +0</span>';
+            return '<span class="text-zinc-500">•</span>';
+          };
+
+          const boolMark = (state, ptsEarned) => {
+            if (state === true) return `<span class="text-emerald-400 font-bold">✓ +${ptsEarned}</span>`;
+            if (state === false) return '<span class="text-rose-400 font-bold">✗ +0</span>';
+            return '<span class="text-zinc-500">•</span>';
+          };
+
+          return `
+            <div class="rounded-2xl p-4 border ${
+              isWinner
+                ? 'bg-amber-500/10 border-amber-400 shadow-lg shadow-amber-500/10'
+                : 'bg-zinc-950/90 border-zinc-800'
+            } flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded font-mono text-xs font-extrabold ${
+                    idx === 0 && hasOfficial ? 'bg-amber-400 text-zinc-950' : 'bg-zinc-800 text-zinc-300'
+                  }">#${idx + 1}</span>
+                  <span class="font-display font-bold text-base uppercase text-white">${escapeHtml(slip.name)}</span>
+                  ${isWinner ? '<span class="px-2 py-0.5 rounded-full bg-amber-400 text-zinc-950 font-mono text-[10px] font-extrabold uppercase">WINNER</span>' : ''}
+                </div>
+                <div class="text-xs font-mono text-zinc-300 flex flex-wrap gap-x-3 gap-y-1">
+                  <span>P1 Pick: <strong>${d1 ? d1.code : '-'}</strong> ${podiumMark(hits.p1, breakdown.p1Pts)}</span>
+                  <span>P2 Pick: <strong>${d2 ? d2.code : '-'}</strong> ${podiumMark(hits.p2, breakdown.p2Pts)}</span>
+                  <span>P3 Pick: <strong>${d3 ? d3.code : '-'}</strong> ${podiumMark(hits.p3, breakdown.p3Pts)}</span>
+                  <span>WDC P3 Pick: <strong>${wdc ? wdc.name : '-'}</strong> ${boolMark(hits.wdcP3, breakdown.wdcPts)}</span>
+                  <span>WCC P3 Pick: <strong>${wcc ? wcc.name : '-'}</strong> ${boolMark(hits.wccP3, breakdown.wccPts)}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0 self-end sm:self-center">
+                <div class="font-mono font-extrabold text-xl ${isWinner ? 'text-amber-300' : 'text-white'}">
+                  ${formatPoints(points)} <span class="text-xs text-zinc-400 font-normal">/ ${hasOfficial ? formatPoints(maxPts) : 9} pts</span>
+                </div>
+                <button type="button" data-delete-slip="${escapeHtml(slip.id)}"
+                  class="host-delete-slip-btn px-2.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-f1red border border-zinc-700 hover:border-f1red text-zinc-300 hover:text-white font-mono text-[11px] font-bold uppercase transition cursor-pointer">
+                  Delete
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        rankedStandingsList.querySelectorAll('.host-delete-slip-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const slipId = btn.getAttribute('data-delete-slip');
+            if (slipId) {
+              deleteEntry(slipId);
+            }
+          });
+        });
+      }
+
+      // --- Official Results Form Handlers ---
+      officialResultsForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pod = [resP1.value, resP2.value, resP3.value].filter(Boolean);
+        if (new Set(pod).size !== pod.length) {
+          showToast('Official P1, P2, and P3 cannot be the same driver.', 'error');
+          return;
+        }
+        officialResults = {
+          p1: resP1.value,
+          p2: resP2.value,
+          p3: resP3.value,
+          wdcP3: resWdcP3.value,
+          wccP3: resWccP3.value
+        };
+
+        if (isCloudReady && db && currentUser) {
+          try {
+            await setDoc(getPublicResultsDoc(), officialResults);
+          } catch (err) {
+            console.error('Save results error:', err);
+          }
+        }
+        saveLocalMirror();
+        renderAll();
+        showToast('Official results saved and winners calculated!', 'success');
+      });
+
+      btnClearResults.addEventListener('click', async () => {
+        officialResults = { p1: '', p2: '', p3: '', wdcP3: '', wccP3: '' };
+        if (isCloudReady && db && currentUser) {
+          try {
+            await setDoc(getPublicResultsDoc(), officialResults);
+          } catch (err) {
+            console.error('Clear results error:', err);
+          }
+        }
+        saveLocalMirror();
+        renderAll();
+        showToast('Official results cleared.', 'info');
+      });
+
+      function copyWinnersSummary(buttonLabelEl) {
+        if (entries.length === 0) return;
+        const scored = entries
+          .map((slip) => ({ slip, ...scoreSlip(slip) }))
+          .sort((a, b) => b.points - a.points || a.slip.createdAt - b.slip.createdAt);
+
+        const maxPts = getMaxPossiblePoints() || 9;
+        const lines = [
+          '🏁 *COMMUNITIE MOTORSPORTS — ABU DHABI GP 2026 RESULTS*',
+          ...scored.map((x, i) => `${i + 1}. *${x.slip.name}* — ${formatPoints(x.points)}/${formatPoints(maxPts)} pts`)
+        ];
+        const text = lines.join('\n');
+
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          if (buttonLabelEl) {
+            const prevText = buttonLabelEl.textContent;
+            buttonLabelEl.textContent = 'Copied!';
+            setTimeout(() => { buttonLabelEl.textContent = prevText; }, 1800);
+          }
+        } catch (err) {}
+        document.body.removeChild(temp);
+      }
+
+      btnCopyResults.addEventListener('click', () => copyWinnersSummary(copyBtnLabel));
+
+      // --- QR Code Generator ---
+      function generateQr(targetUrl) {
+        const clean = (targetUrl || window.location.href || '').trim();
+        qrCodeBox.innerHTML = '';
+        qrActiveUrlLabel.textContent = clean;
+
+        const isLocalOrBlob =
+          !clean ||
+          clean.startsWith('file://') ||
+          clean.startsWith('blob:') ||
+          clean.includes('localhost') ||
+          clean.includes('127.0.0.1');
+        qrLocalTip.classList.toggle('hidden', !isLocalOrBlob);
+
+        if (typeof QRCode !== 'undefined' && clean) {
+          new QRCode(qrCodeBox, {
+            text: clean,
+            width: 210,
+            height: 210,
+            colorDark: '#09090d',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        }
+      }
+
+      btnOpenQr.addEventListener('click', () => {
+        qrModal.classList.remove('hidden');
+        generateQr(qrCustomUrl.value.trim() || window.location.href);
+      });
+
+      btnCloseQr.addEventListener('click', () => qrModal.classList.add('hidden'));
+      qrModal.addEventListener('click', (e) => {
+        if (e.target === qrModal) qrModal.classList.add('hidden');
+      });
+
+      btnUpdateQr.addEventListener('click', () => {
+        generateQr(qrCustomUrl.value.trim() || window.location.href);
+      });
+
+      // --- Master Render ---
+      function renderAll() {
+        syncPredictionFormAvailability();
+        const hasOfficial = hasOfficialResultsSet();
+        if (hasOfficial) {
+          raceStatusPill.textContent = 'OFFICIAL RESULTS LIVE';
+          raceStatusPill.className = 'px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 font-bold uppercase text-[10px]';
+        } else if (!predictionsOpen) {
+          raceStatusPill.textContent = 'PREDICTIONS CLOSED';
+          raceStatusPill.className = 'px-2.5 py-0.5 rounded-full bg-red-500/20 border border-red-500/50 text-red-300 font-bold uppercase text-[10px]';
+        } else {
+          raceStatusPill.textContent = 'PRE-RACE OPEN • 9 PTS MAX';
+          raceStatusPill.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold uppercase text-[10px]';
+        }
+        renderConsensus();
+        renderEntriesList();
+        if (!viewResults.classList.contains('hidden')) {
+          renderPublicResultsView();
+        }
+        if (isResultsUnlocked) {
+          renderResultsBoard();
+        }
+      }
+
+      // --- Initialize ---
+      populateDriverSelects();
+      renderQ2Cards();
+      renderQ3Cards();
+      initCloudSync();
+    })();
+  </script>
+</body>
+</html>
